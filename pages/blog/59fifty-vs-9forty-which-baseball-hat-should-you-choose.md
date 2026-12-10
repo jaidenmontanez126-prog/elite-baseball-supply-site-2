@@ -19,6 +19,8 @@ The standard 59FIFTY has a high, structured crown and a flat visor. It comes in 
 
 Consider this style if you prefer a taller profile, a flat visor, and a closed back.
 
+[Not sure what size to order? ](https://elitebaseballsupply.com/pages/blog/how-to-find-your-fitted-baseball-hat-size/)
+
 ## 9FORTY: An Adjustable Hat
 
 The standard 9FORTY combines a structured, contoured crown with a curved visor and an adjustable closure.

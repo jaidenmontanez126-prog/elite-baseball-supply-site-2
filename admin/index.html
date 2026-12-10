@@ -10,18 +10,7 @@
 <body>
 
   <script src="https://unpkg.com/decap-cms@3.0.0/dist/decap-cms.js"></script>
-  <script src="https://unpkg.com/markdown-it/dist/markdown-it.min.js"></script>
   <script>
-    const previewMarkdown = window.markdownit({ html: true });
-  
-    function preservePreviewBlankLines(markdown) {
-      return (markdown || "").replace(/\n{3,}/g, (match) => {
-        const extraLines = match.length - 2;
-        return "\n\n" + '<div style="height:1.6em"></div>\n'.repeat(extraLines) + "\n";
-      });
-    }
-</script>
-<script>
   const PostsPreview = createClass({
     render: function () {
       const entry = this.props.entry;
@@ -32,14 +21,8 @@
       const author = entry.getIn(["data", "author"]) || "";
       const date = entry.getIn(["data", "date"]) || "";
       const image = entry.getIn(["data", "image"]);
-      const body = entry.getIn(["data", "body"]) || "";
-
-      const processedBody = preservePreviewBlankLines(body);
-      const bodyHtml = previewMarkdown.render(processedBody);
-
-      const featuredImage = image
-        ? this.props.getAsset(image).toString()
-        : null;
+      const asset = image ? this.props.getAsset(image) : null;
+      const featuredImage = asset ? asset.toString() : null;
 
       return h("div", {},
         h("h1", {}, title),
@@ -55,9 +38,7 @@
             })
           : null,
 
-        h("div", {
-          dangerouslySetInnerHTML: { __html: bodyHtml }
-        })
+        h("div", { className: "post-preview-body" }, this.props.widgetFor("body"))
       );
     }
   });

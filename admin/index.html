@@ -10,16 +10,41 @@
 <body>
 
   <script src="https://unpkg.com/decap-cms@3.0.0/dist/decap-cms.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it@14.1.1/dist/markdown-it.min.js" integrity="sha384-VjNpj0uWy3ya2VFiHXeS6MxjLjWGb1mSZTNAF0xfbZguX+9CXmTkYSmOxEyUWJ9S" crossorigin="anonymous"></script>
   <script>
+  const postMarkdown = typeof window.markdownit === "function"
+    ? window.markdownit({ html: false })
+    : null;
+
+  function previewText(value) {
+    if (typeof value === "string" || typeof value === "number") return String(value);
+    if (value instanceof Date && Number.isFinite(value.getTime())) return value.toISOString().slice(0, 10);
+    if (value && typeof value.format === "function") {
+      const formatted = value.format("YYYY-MM-DD");
+      return typeof formatted === "string" ? formatted : "";
+    }
+    return "";
+  }
+
   const PostsPreview = createClass({
     render: function () {
       const entry = this.props.entry;
 
-      const title = entry.getIn(["data", "title"]) || "";
-      const excerpt = entry.getIn(["data", "excerpt"]) || "";
-      const category = entry.getIn(["data", "category"]) || "";
-      const author = entry.getIn(["data", "author"]) || "";
-      const date = entry.getIn(["data", "date"]) || "";
+      const text = (key) => previewText(entry.getIn(["data", key]));
+      const title = text("title");
+      const excerpt = text("excerpt");
+      const category = text("category");
+      const author = text("author");
+      const date = text("date");
+      const body = text("body");
+      let bodyHtml = null;
+      if (postMarkdown) {
+        try {
+          bodyHtml = postMarkdown.render(body);
+        } catch (_) {
+          // Keep the preview usable if a draft cannot be formatted.
+        }
+      }
       const image = entry.getIn(["data", "image"]);
       const asset = image ? this.props.getAsset(image) : null;
       const featuredImage = asset ? asset.toString() : null;
@@ -38,7 +63,9 @@
             })
           : null,
 
-        h("div", { className: "post-preview-body" }, this.props.widgetFor("body"))
+        bodyHtml === null
+          ? h("div", { className: "post-preview-body", style: { whiteSpace: "pre-wrap" } }, body)
+          : h("div", { className: "post-preview-body", dangerouslySetInnerHTML: { __html: bodyHtml } })
       );
     }
   });

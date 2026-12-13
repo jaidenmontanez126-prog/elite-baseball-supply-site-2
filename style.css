@@ -970,3 +970,52 @@ body, .site-header, .skip-link { background: var(--site-surface, #fff); }
 @media (max-width: 380px) {
   .site-header .brand > span { display: none; }
 }
+
+.holiday-greeting {
+  display: none;
+}
+
+.holiday-home .home-hero {
+  background: linear-gradient(90deg, #102437f0, #1024373b 70%, #10243720),
+    url("/images/christmas-baseball-hero.jpg") right center / cover no-repeat #102437;
+}
+
+.holiday-home .holiday-greeting {
+  display: block;
+  width: fit-content;
+  margin-bottom: 20px;
+  padding: 5px 10px;
+  color: #ffe6b6;
+  background: #102437;
+  border: 1px solid #e9c385;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.holiday-home .home-hero::after {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 27px 23px, #fff9 1px, transparent 2px) 0 0 / 109px 139px,
+    radial-gradient(circle at 68px 78px, #fff9 1.5px, transparent 2.5px) 0 0 / 173px 197px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-home .home-hero::after {
+    animation: holiday-snow 19s linear infinite;
+  }
+}
+
+@keyframes holiday-snow {
+  to { background-position: 109px 139px, -173px 197px; }
+}
+
+@media (max-width: 700px) {
+  .holiday-home .home-hero {
+    background-image: linear-gradient(180deg, #102437df 0%, #102437ed 47%, #10243738 100%),
+      url("/images/christmas-baseball-hero.jpg");
+  }
+}

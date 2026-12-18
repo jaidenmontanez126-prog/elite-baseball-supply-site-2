@@ -8,6 +8,8 @@ date: 2026-11-08T21:34:24.154Z
 ---
 Shopping for a Yankees fan? A team T-shirt, coffee mug, or tumbler can make a thoughtful gift. Here’s how to choose based on what they enjoy and use.
 
+Shopping at the last minute or unsure of their hat size? See our [Fanatics gift card ](https://elitebaseballsupply.com/pages/blog/last-minute-gift-for-a-baseball-fan-try-a-fanatics-gift-card/)guide for what to check before ordering.
+
 ## 1. Yankees T-Shirts
 
 A Yankees T-shirt is an option for someone who likes wearing their team colors, whether watching a game or heading out for the day.

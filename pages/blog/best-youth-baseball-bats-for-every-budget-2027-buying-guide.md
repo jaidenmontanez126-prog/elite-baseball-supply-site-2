@@ -67,7 +67,7 @@ Consider the Hype Fire if your player competes regularly, already knows their si
 
 Three things to check before you order
 
-1. \*\*Confirm the stamp and drop. Ask your coach or tournament director about the exact division your player will enter. Bat rules can vary.
+1. Confirm the stamp and drop. Ask your coach or tournament director about the exact division your player will enter. Bat rules can vary.
 2. Compare at the same length. A 30-inch drop-10 bat is listed at 20 ounces. A 30-inch drop-8 is listed at 22 ounces. If your player can try both, watch whether they can repeat a controlled swing without slowing down or dropping the barrel.
 3. Check the return policy before hitting balls. Confirm the retailer’s terms for the exact bat, especially if it’s discounted.
 
